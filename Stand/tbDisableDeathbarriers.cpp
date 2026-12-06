@@ -12,7 +12,10 @@ namespace Stand
 		{
 			reScriptTickEvent::registerHandlerInThreadContext([this]
 			{
-				*ScriptGlobal(GLOBAL_DISABLE_DEATH_BARRIERS).as<int*>() = isEnabled();
+				if (ScriptGlobal(GLOBAL_DISABLE_DEATH_BARRIERS).isAvailable())
+				{
+					*ScriptGlobal(GLOBAL_DISABLE_DEATH_BARRIERS).as<int*>() = isEnabled();
+				}
 				return isEnabled();
 			}, "toggleable behaviour");
 		});

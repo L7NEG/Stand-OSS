@@ -3,6 +3,8 @@
 #include <memory>
 #include <vector>
 
+#include <soup/SharedPtr.hpp>
+
 #include "GridItem.hpp"
 #include "Position2d.hpp"
 

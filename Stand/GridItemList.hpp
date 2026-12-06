@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include <soup/SharedPtr.hpp>
+
 #include "fwddecl.hpp"
 #include "typedecl.hpp"
 

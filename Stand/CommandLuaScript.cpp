@@ -1863,9 +1863,9 @@ f(link)
 		}
 	}
 
-	soup::WeakRef<CommandLuaScript> CommandLuaScript::getRunningWeakref()
+	soup::WeakRefCustomProperty<CommandLuaScript, &CommandLuaScript::running_tt> CommandLuaScript::getRunningWeakref()
 	{
-		return soup::WeakRef<CommandLuaScript>(running_tt, this);
+		return soup::WeakRefCustomProperty<CommandLuaScript, &CommandLuaScript::running_tt>(*this);
 	}
 
 	bool CommandLuaScript::ownsLabel(hash_t key) const
@@ -2764,6 +2764,8 @@ f(link)
 		return pCmd;
 	}
 
+	inline CommandDivider g_shadow_root{ nullptr, NOLABEL };
+
 	Command* luaS_checkCommand(lua_State* L, int i, bool can_be_detached)
 	{
 		Command* cmd;
@@ -2779,12 +2781,12 @@ f(link)
 		else
 		{
 			auto ref = luaS_checkCommandRef(L, i);
-			if (!ref->isValid())
+			cmd = ref->getPointer();
+			if (!cmd)
 			{
 				luaL_error(L, "CommandRef is not valid");
 			}
-			cmd = ref->ptr;
-			SOUP_IF_UNLIKELY (cmd == nullptr)
+			SOUP_IF_UNLIKELY (cmd == &g_shadow_root)
 			{
 				luaL_error(L, "shadow_root is not valid in this context");
 			}
@@ -2824,25 +2826,25 @@ f(link)
 	CommandList* luaS_checkCommandParent(lua_State* L, CommandLuaScript* thisptr, int i)
 	{
 		auto ref = luaS_checkCommandRef(L, i);
-		if (!ref->isValid())
+		auto* cmd = ref->getPointer();
+		if (!cmd)
 		{
 			luaL_error(L, "CommandRef is not valid");
 		}
-		if (ref->ptr == nullptr)
+		if (cmd == &g_shadow_root)
 		{
 			return nullptr;
 		}
-		auto* list = ref->ptr->as<CommandList>();
-		SOUP_IF_UNLIKELY (!list->isAttached())
+		SOUP_IF_UNLIKELY (!cmd->isAttached())
 		{
 			luaL_error(L, "Referenced command has been detached");
 		}
-		SOUP_IF_UNLIKELY (!list->isList())
+		SOUP_IF_UNLIKELY (!cmd->isList())
 		{
 			luaL_error(L, "Expected referenced command to be a list");
 		}
-		luaS_checkCommandSuitableAsParent(L, thisptr, list);
-		return list;
+		luaS_checkCommandSuitableAsParent(L, thisptr, cmd->as<CommandList>());
+		return cmd->as<CommandList>();
 	}
 
 	CommandList* luaS_checkCommandParentNoShadow(lua_State* L, CommandLuaScript* thisptr, int i)
@@ -3539,7 +3541,7 @@ f(link)
 
 	int lua_menu_shadow_root(lua_State* L)
 	{
-		luaS_pushCommandRef(L, soup::WeakRef<Command>::makeValidNullptrRef());
+		luaS_pushCommandRef(L, soup::WeakRef<Command>(g_shadow_root));
 		return 1;
 	}
 
@@ -6756,7 +6758,7 @@ f(link)
 		auto pos = g_renderer.posH2C(g_renderer.HP2H((float)luaL_checknumber(L, 2), (float)luaL_checknumber(L, 3)));
 		auto size = g_renderer.sizeH2C(g_renderer.HP2H((float)luaL_checknumber(L, 4), (float)luaL_checknumber(L, 5)));
 		auto strength = (uint8_t)luaL_checkinteger(L, 6);
-		g_renderer.drawBgBlurThisTickC(inst, pos.x, pos.y, size.x, size.y, strength);
+		g_renderer.drawBgBlurThisTickC(*inst, pos.x, pos.y, size.x, size.y, strength);
 		return 0;
 	}
 
@@ -6766,7 +6768,7 @@ f(link)
 		auto pos = g_renderer.CP2C((float)luaL_checknumber(L, 2), (float)luaL_checknumber(L, 3));
 		auto size = g_renderer.CP2C((float)luaL_checknumber(L, 4), (float)luaL_checknumber(L, 5));
 		auto strength = (uint8_t)luaL_checkinteger(L, 6);
-		g_renderer.drawBgBlurThisTickC(inst, pos.x, pos.y, size.x, size.y, strength);
+		g_renderer.drawBgBlurThisTickC(*inst, pos.x, pos.y, size.x, size.y, strength);
 		return 0;
 	}
 

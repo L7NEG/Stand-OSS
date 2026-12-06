@@ -209,10 +209,10 @@ util.keep_running=function()
 end
 util.get_thread_count=function()--undocumented
 	local c=0
-	for _,v in r do
+	for _k,_v in r do
 		c += 1
 	end
-	return c
+	return #r
 end
 util.stop_all_threads=function()--undocumented
 	r={}

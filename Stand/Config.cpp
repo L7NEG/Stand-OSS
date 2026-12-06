@@ -67,7 +67,7 @@ namespace Stand
 
 	void Config::saveJob()
 	{
-		saveJob(std::make_shared<soup::WeakRef<Config>>(this));
+		saveJob(std::make_shared<soup::WeakRef<Config>>(*this));
 	}
 
 	void Config::saveJob(std::shared_ptr<soup::WeakRef<Config>>&& weakref)

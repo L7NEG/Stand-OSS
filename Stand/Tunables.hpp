@@ -67,7 +67,7 @@ namespace Stand
 		void load(const std::string& data);
 		void fail();
 	protected:
-		void loadBlobfish(const std::string& blobfish);
+		void loadBlobfish(std::string blobfish);
 		void process();
 	};
 	inline Tunables g_tunables{};

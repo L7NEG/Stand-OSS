@@ -3,6 +3,7 @@
 #include <set>
 
 #include <soup/Promise.hpp>
+#include <soup/SharedPtr.hpp>
 
 #include "fwddecl.hpp"
 #include "dx_common.hpp"
@@ -255,21 +256,6 @@ namespace Stand
 
 		explicit DrawCircleData(float x, float y, float radius, int part, const DirectX::SimpleMath::Color& colour)
 			: DrawData(CIRCLE), x(x), y(y), radius(radius), part(part), colour(colour)
-		{
-		}
-	};
-
-	struct DrawBgBlurData : public DrawData
-	{
-		soup::WeakRef<EphemeralBackgroundBlur> wr;
-		float x;
-		float y;
-		float width;
-		float height;
-		uint8_t passes;
-
-		explicit DrawBgBlurData(soup::WeakRef<EphemeralBackgroundBlur>&& wr, float x, float y, float width, float height, uint8_t passes)
-			: DrawData(BGBLUR), wr(std::move(wr)), x(x), y(y), width(width), height(height), passes(passes)
 		{
 		}
 	};

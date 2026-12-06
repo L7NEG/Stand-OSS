@@ -1,7 +1,7 @@
 #include "GamerIdentifier.hpp"
 
 #include <soup/CustomEncoding.hpp>
-#include <soup/StringReader.hpp>
+#include <soup/MemoryRefReader.hpp>
 #include <soup/StringWriter.hpp>
 
 #include "AbstractPlayer.hpp"
@@ -63,13 +63,6 @@ namespace Stand
 		return gi;
 	}
 
-	GamerIdentifierV4 GamerIdentifierV4::fromString(std::string str)
-	{
-		SOUP_ASSERT(str.front() == 'H');
-		str.erase(0, 1);
-		return fromStringWithoutVersion(std::move(str));
-	}
-
 	GamerIdentifierV4 GamerIdentifierV4::fromStringWithoutVersion(std::string str)
 	{
 		GamerIdentifierV4 gi;
@@ -79,7 +72,7 @@ namespace Stand
 		{
 			str.insert(0, 1, 0);
 		}
-		soup::StringReader sr(std::move(str));
+		soup::MemoryRefReader sr(str);
 		sr.u64_be(gi.xored_and_scrambled_rockstar_id);
 		return gi;
 	}

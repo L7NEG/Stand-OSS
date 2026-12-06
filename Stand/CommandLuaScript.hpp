@@ -140,7 +140,7 @@ namespace Stand
 		void disableBusy();
 
 		soup::TransientToken running_tt;
-		[[nodiscard]] soup::WeakRef<CommandLuaScript> getRunningWeakref();
+		[[nodiscard]] soup::WeakRefCustomProperty<CommandLuaScript, &CommandLuaScript::running_tt> getRunningWeakref();
 
 		std::unordered_set<hash_t> lang_labels{};
 		[[nodiscard]] bool ownsLabel(hash_t key) const;

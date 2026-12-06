@@ -2,8 +2,8 @@
 
 #include <soup/base64.hpp>
 #include <soup/json.hpp>
+#include <soup/MemoryRefReader.hpp>
 #include <soup/Pattern.hpp>
-#include <soup/StringReader.hpp>
 #include <soup/tunables.hpp>
 
 #include "BgScript.hpp"
@@ -264,9 +264,10 @@ namespace Stand
 		process();
 	}
 
-	void Tunables::loadBlobfish(const std::string& blobfish)
+	void Tunables::loadBlobfish(std::string blobfish)
 	{
-		soup::StringReader sr(soup::base64::decode(blobfish));
+		blobfish = soup::base64::decode(blobfish);
+		soup::MemoryRefReader sr(blobfish);
 		uint64_t num;
 
 		SOUP_IF_UNLIKELY (!sr.u64_dyn(num)) return;

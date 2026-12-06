@@ -1,4 +1,11 @@
 <p>Time is provided as observed in Central Europe.</p>
+<?php printHeader('Stand 26.12.1', '06/12/2026 10:24'); ?>
+<ul>
+	<li>Reduced memory usage and improved init performance</li>
+	<li>Fixed a possible exception on early injection with disable death barriers</li>
+	<li>Fixed a possible exception when running network diagnostics</li>
+	<li>Fixed a Pluto warning in the Lua runtime code</li>
+</ul>
 <?php printHeader('Stand 26.11.2', '26/11/2026 10:50'); ?>
 <ul>
 	<li>Lua API: Updated Pluto to 0.13.3 (<a href="https://pluto.do/changes" target="_blank">https://pluto.do/changes</a>)</li>

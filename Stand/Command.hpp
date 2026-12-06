@@ -100,7 +100,7 @@ namespace Stand
 		{
 			if (this != nullptr)
 			{
-				return soup::WeakRef<T>(static_cast<T*>(this));
+				return soup::WeakRef<T>(*static_cast<T*>(this));
 			}
 			return soup::WeakRef<T>();
 		}

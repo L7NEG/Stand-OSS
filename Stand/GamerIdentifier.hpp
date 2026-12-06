@@ -32,7 +32,6 @@ namespace Stand
 
 		[[nodiscard]] static GamerIdentifierV4 fromGamerInfo(const rage::rlGamerInfo& gamer_info);
 		[[nodiscard]] static GamerIdentifierV4 fromRockstarId(int64_t rid);
-		[[nodiscard]] static GamerIdentifierV4 fromString(std::string str);
 		[[nodiscard]] static GamerIdentifierV4 fromStringWithoutVersion(std::string str);
 
 		[[nodiscard]] std::string toString() const; // up to 14 chars

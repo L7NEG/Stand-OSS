@@ -2373,6 +2373,21 @@ namespace Stand
 		drawLineThisTickCP(pos1CP.x, pos1CP.y, pos2CP.x, pos2CP.y, colour1, colour2);
 	}
 
+	struct DrawBgBlurData : public DrawData
+	{
+		soup::WeakRef<EphemeralBackgroundBlur> wr;
+		float x;
+		float y;
+		float width;
+		float height;
+		uint8_t passes;
+
+		explicit DrawBgBlurData(soup::WeakRef<EphemeralBackgroundBlur>&& wr, float x, float y, float width, float height, uint8_t passes)
+			: DrawData(BGBLUR), wr(std::move(wr)), x(x), y(y), width(width), height(height), passes(passes)
+		{
+		}
+	};
+
 	void Renderer::drawBgBlurThisTickC(soup::WeakRef<EphemeralBackgroundBlur>&& wr, float x, float y, float width, float height, uint8_t passes)
 	{
 		SOUP_ASSERT(ExecCtx::get().isScript());
